@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bouncing Balls Simulation</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Full-screen canvas where the simulation runs -->
+  <canvas id="canvas"></canvas>
+
+  <!-- ── Top HUD: live stats ── -->
+  <div id="hud" class="glass">
+    <div class="stat">
+      <span class="stat-value" id="stat-remaining">0</span>
+      <span class="stat-label">Remaining</span>
+    </div>
+    <div class="stat">
+      <span class="stat-value" id="stat-removed">0</span>
+      <span class="stat-label">Removed</span>
+    </div>
+    <div class="stat">
+      <span class="stat-value" id="stat-fps">0</span>
+      <span class="stat-label">FPS</span>
+    </div>
+    <div class="stat">
+      <span class="stat-value" id="stat-timer">0s</span>
+      <span class="stat-label">Time</span>
+    </div>
+  </div>
+
+  <!-- ── Control Panel (left side) ── -->
+  <div id="panel" class="glass">
+    <h2 class="panel-title">⚡ Controls</h2>
+
+    <!-- Start / Pause / Resume -->
+    <button id="btn-toggle" class="btn btn-primary" title="Space">▶ Start</button>
+
+    <!-- Restart -->
+    <button id="btn-restart" class="btn btn-secondary" title="R">↺ Restart</button>
+
+    <!-- Speed slider -->
+    <label class="slider-label">
+      Ball Speed
+      <span id="speed-val" class="slider-badge">5</span>
+    </label>
+    <input type="range" id="slider-speed" min="1" max="20" value="5" class="slider" />
+
+    <!-- Ball count slider -->
+    <label class="slider-label">
+      Ball Count
+      <span id="count-val" class="slider-badge">30</span>
+    </label>
+    <input type="range" id="slider-count" min="10" max="100" value="30" class="slider" />
+
+    <!-- Gravity toggle -->
+    <div class="toggle-row">
+      <span>Gravity</span>
+      <label class="switch">
+        <input type="checkbox" id="toggle-gravity" />
+        <span class="track"><span class="thumb"></span></span>
+      </label>
+    </div>
+
+    <!-- Dark / Light mode -->
+    <div class="toggle-row">
+      <span>Dark Mode</span>
+      <label class="switch">
+        <input type="checkbox" id="toggle-theme" checked />
+        <span class="track"><span class="thumb"></span></span>
+      </label>
+    </div>
+
+    <!-- Mute sounds -->
+    <div class="toggle-row">
+      <span>Sound</span>
+      <label class="switch">
+        <input type="checkbox" id="toggle-sound" checked />
+        <span class="track"><span class="thumb"></span></span>
+      </label>
+    </div>
+
+    <!-- Info panel toggle -->
+    <button id="btn-info" class="btn btn-ghost">ℹ Info</button>
+  </div>
+
+  <!-- ── Info overlay ── -->
+  <div id="info-overlay" class="glass hidden">
+    <button id="btn-close-info" class="close-btn">✕</button>
+    <h2>ℹ Information</h2>
+
+    <h3>🎮 Controls</h3>
+    <ul>
+      <li><b>W / A / S / D</b> — Move Evil Circle</li>
+      <li><b>Space</b> — Pause / Resume</li>
+      <li><b>R</b> — Restart simulation</li>
+      <li><b>G</b> — Toggle gravity</li>
+    </ul>
+
+    <h3>✨ Features</h3>
+    <ul>
+      <li>OOP Classes with Inheritance</li>
+      <li>Ball ↔ Ball collision colour change</li>
+      <li>Evil Circle eats balls</li>
+      <li>Particle explosion on removal</li>
+      <li>Web Audio sound effects</li>
+      <li>Live FPS counter &amp; timer</li>
+      <li>Gravity mode</li>
+      <li>Responsive canvas</li>
+    </ul>
+
+    <h3>⚙️ Current Settings</h3>
+    <ul id="info-settings"></ul>
+  </div>
+
+  <!-- ── Fade-in overlay (removed on load) ── -->
+  <div id="fade-overlay"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
